@@ -1,0 +1,278 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Mail, Phone, Linkedin, Send } from "lucide-react";
+
+// Single-file React component for a professional Digital Marketing Agency
+// TailwindCSS utility classes assumed to be available in the project.
+// Uses shadcn/ui patterns (Card-like structure) but does not import specific components
+// so this file can be dropped into a create-react-app / Next.js page and used.
+
+export default function AgencyWebsite() {
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 antialiased">
+      <header className="bg-white/70 backdrop-blur sticky top-0 z-40 shadow-sm">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-600 to-pink-500 flex items-center justify-center text-white font-bold">DM</div>
+            <div>
+              <h1 className="text-lg font-semibold leading-tight">Digital Motion Agency</h1>
+              <p className="text-xs text-slate-500">Digital marketing that moves results</p>
+            </div>
+          </div>
+
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a href="#services" className="hover:text-indigo-600">Services</a>
+            <a href="#work" className="hover:text-indigo-600">Case Studies</a>
+            <a href="#pricing" className="hover:text-indigo-600">Pricing</a>
+            <a href="#about" className="hover:text-indigo-600">About</a>
+            <a href="#contact" className="text-white bg-indigo-600 px-4 py-2 rounded-md shadow hover:bg-indigo-700">Get a Proposal</a>
+          </nav>
+
+          <div className="md:hidden">
+            <MobileMenu />
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section className="max-w-7xl mx-auto px-6 py-20 grid gap-12 md:grid-cols-2 items-center">
+          <motion.div initial={{ x: -40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.6 }}>
+            <p className="text-sm text-indigo-600 font-semibold">Full-service · Performance-first</p>
+            <h2 className="mt-4 text-4xl md:text-5xl font-extrabold leading-tight">We grow brands with data-driven marketing and creative that converts.</h2>
+            <p className="mt-6 text-slate-600 max-w-xl">Paid ads, content, SEO, and growth strategy combined into campaigns that bring predictable revenue. We partner with startups and scale-ups to take acquisition and retention to the next level.</p>
+
+            <div className="mt-8 flex gap-4">
+              <a href="#contact" className="inline-flex items-center gap-2 bg-indigo-600 text-white px-5 py-3 rounded-lg shadow hover:bg-indigo-700">
+                <Send size={16} /> Request Proposal
+              </a>
+              <a href="#work" className="inline-flex items-center gap-2 border border-slate-200 px-5 py-3 rounded-lg hover:bg-slate-100">See Case Studies</a>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-4 text-sm text-slate-500">
+              <Stat label="Avg. ROAS" value="6.4x" />
+              <Stat label="Avg. CAC" value="$42" />
+              <Stat label="Clients" value="48+" />
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ x: 40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.6 }} className="relative">
+            <div className="rounded-2xl shadow-2xl overflow-hidden bg-gradient-to-br from-white to-slate-50 p-6">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="marketing" className="w-full h-80 object-cover rounded-xl" />
+            </div>
+            <div className="absolute -bottom-6 left-8 bg-white rounded-xl p-4 shadow-md w-64">
+              <p className="text-xs text-slate-500">Start</p>
+              <p className="font-semibold">Strategy Session — 45 min</p>
+              <p className="text-sm text-slate-500 mt-2">We deep-dive into your goals, channels, and revenue model.</p>
+            </div>
+          </motion.div>
+        </section>
+
+        <section id="services" className="bg-white py-16">
+          <div className="max-w-7xl mx-auto px-6">
+            <SectionHeader eyebrow="Our Services" title="What we do" />
+
+            <div className="mt-8 grid gap-6 grid-cols-1 md:grid-cols-3">
+              <ServiceCard title="Paid Media" desc="High-ROI campaigns on Meta, Google, TikTok and LinkedIn. Ad creative, audience testing and scale playbooks." />
+              <ServiceCard title="SEO & Content" desc="Technical SEO, content strategy, blogs, and on-page optimization that drive organic traffic." />
+              <ServiceCard title="Growth & Analytics" desc="Funnel design, CRO, analytics setup (GA4, GTM), and weekly dashboards for rapid experimentation." />
+            </div>
+          </div>
+        </section>
+
+        <section id="work" className="py-16">
+          <div className="max-w-7xl mx-auto px-6">
+            <SectionHeader eyebrow="Case Studies" title="Selected results" />
+
+            <div className="mt-8 grid gap-6 grid-cols-1 md:grid-cols-3">
+              <CaseCard client="FitGear" result="+220% revenue" copy="Scaled paid ads while lowering CAC 38% in 6 months through creative and funnel optimisation." />
+              <CaseCard client="HomeChef" result="3.8x ROAS" copy="Drove profitable subscription signups using paid social + email retargeting stack." />
+              <CaseCard client="EduStart" result="+85% organic traffic" copy="Content-led SEO strategy that doubled MQLs within quarter." />
+            </div>
+          </div>
+        </section>
+
+        <section id="pricing" className="bg-white py-16">
+          <div className="max-w-7xl mx-auto px-6">
+            <SectionHeader eyebrow="Pricing" title="Simple packages" />
+
+            <div className="mt-8 grid gap-6 grid-cols-1 md:grid-cols-3">
+              <PricingCard title="Starter" price="$2,500/mo" bullets={["Paid ads management","Monthly reporting","2 ad sets"]} />
+              <PricingCard title="Growth" price="$6,500/mo" bullets={["Multi-channel ads","Creative production","Weekly optimization"]} highlight />
+              <PricingCard title="Enterprise" price="Custom" bullets={["Dedicated team","SLA & advanced analytics","Custom integrations"]} />
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="py-16">
+          <div className="max-w-7xl mx-auto px-6 grid gap-8 md:grid-cols-2 items-center">
+            <div>
+              <SectionHeader eyebrow="About" title="We’re a compact team that behaves like an in-house growth partner" />
+              <p className="mt-4 text-slate-600">Founded by marketers with startup experience, we combine fast experimentation with long-term brand building. We typically work with SaaS, DTC, and B2B companies looking to scale from $50k to $500k MRR.</p>
+
+              <ul className="mt-6 space-y-3 text-sm text-slate-600">
+                <li>✅ Data-driven: decisions backed by real revenue metrics</li>
+                <li>✅ Cross-functional: strategy, creative, and execution under one roof</li>
+                <li>✅ Transparent reporting and clear roadmaps</li>
+              </ul>
+            </div>
+
+            <div className="grid gap-4 grid-cols-2">
+              <TeamMember name="Rehan Ul Haq" role="Founder & Head of Growth" bio="Ex-startup growth lead; ad strategy and analytics." />
+              <TeamMember name="Ayesha Khan" role="Creative Director" bio="Creative lead for paid and organic content." />
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="bg-indigo-700 text-white py-16">
+          <div className="max-w-5xl mx-auto px-6 grid gap-8 md:grid-cols-2 items-start">
+            <div>
+              <h3 className="text-sm uppercase text-indigo-200">Let's talk</h3>
+              <h2 className="mt-2 text-3xl font-bold">Book a free proposal call</h2>
+              <p className="mt-4 text-indigo-100">Tell us about your goals and we’ll reply with a suggested plan and budget range.</p>
+
+              <div className="mt-6 space-y-4 text-indigo-100">
+                <div className="flex items-center gap-3"><Phone size={16} /> <span>+92 300 0000000</span></div>
+                <div className="flex items-center gap-3"><Mail size={16} /> <a href="mailto:hello@digitalmotion.example" className="underline">hello@digitalmotion.example</a></div>
+                <div className="flex items-center gap-3"><Linkedin size={16} /> <a href="#" className="underline">linkedin.com/company/digitalmotion</a></div>
+              </div>
+            </div>
+
+            <ContactForm />
+          </div>
+        </section>
+
+      </main>
+
+      <footer className="bg-white border-t mt-12">
+        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-600 to-pink-500 flex items-center justify-center text-white font-bold">DM</div>
+            <div>
+              <p className="text-sm font-semibold">Digital Motion Agency</p>
+              <p className="text-xs text-slate-500">© {new Date().getFullYear()} All rights reserved</p>
+            </div>
+          </div>
+
+          <div className="text-sm text-slate-600">Designed for growth. Built with care.</div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+/* ---------- Reusable subcomponents ---------- */
+
+function MobileMenu() {
+  return (
+    <details className="relative">
+      <summary className="px-3 py-2 rounded-md cursor-pointer bg-slate-100">Menu</summary>
+      <div className="absolute right-0 mt-2 rounded-md bg-white shadow-lg w-48 p-4">
+        <a href="#services" className="block py-2">Services</a>
+        <a href="#work" className="block py-2">Work</a>
+        <a href="#pricing" className="block py-2">Pricing</a>
+        <a href="#contact" className="block py-2">Contact</a>
+      </div>
+    </details>
+  );
+}
+
+function Stat({ label, value }) {
+  return (
+    <div className="pr-6 border-r last:border-r-0">
+      <div className="text-2xl font-bold">{value}</div>
+      <div className="text-xs text-slate-500">{label}</div>
+    </div>
+  );
+}
+
+function SectionHeader({ eyebrow, title }) {
+  return (
+    <div>
+      <p className="text-sm text-indigo-600 font-semibold">{eyebrow}</p>
+      <h3 className="mt-2 text-2xl font-bold">{title}</h3>
+    </div>
+  );
+}
+
+function ServiceCard({ title, desc }) {
+  return (
+    <div className="p-6 border rounded-xl shadow-sm hover:shadow-md transition">
+      <h4 className="font-semibold">{title}</h4>
+      <p className="mt-2 text-sm text-slate-600">{desc}</p>
+      <div className="mt-4">
+        <a href="#contact" className="text-sm font-medium text-indigo-600">Start a project →</a>
+      </div>
+    </div>
+  );
+}
+
+function CaseCard({ client, result, copy }) {
+  return (
+    <div className="p-6 rounded-xl bg-white border shadow-sm">
+      <p className="text-xs text-slate-500">Client</p>
+      <div className="mt-1 font-semibold">{client}</div>
+      <div className="mt-2 text-indigo-600 font-bold">{result}</div>
+      <p className="mt-3 text-sm text-slate-600">{copy}</p>
+    </div>
+  );
+}
+
+function PricingCard({ title, price, bullets = [], highlight }) {
+  return (
+    <div className={`p-6 rounded-xl shadow-sm border ${highlight ? "border-indigo-200 scale-105 bg-indigo-50" : "bg-white"}`}>
+      <div className="flex items-center justify-between">
+        <h4 className="font-semibold">{title}</h4>
+        <div className="text-lg font-bold">{price}</div>
+      </div>
+      <ul className="mt-4 text-sm text-slate-600 space-y-2">
+        {bullets.map((b, i) => (
+          <li key={i}>• {b}</li>
+        ))}
+      </ul>
+      <div className="mt-6">
+        <a href="#contact" className={`inline-block px-4 py-2 rounded-md ${highlight ? "bg-indigo-600 text-white" : "border border-slate-200"}`}>Choose</a>
+      </div>
+    </div>
+  );
+}
+
+function TeamMember({ name, role, bio }) {
+  return (
+    <div className="p-4 rounded-lg bg-white border shadow-sm">
+      <div className="font-semibold">{name}</div>
+      <div className="text-xs text-slate-500">{role}</div>
+      <p className="mt-2 text-sm text-slate-600">{bio}</p>
+    </div>
+  );
+}
+
+function ContactForm() {
+  return (
+    <form className="bg-white rounded-lg p-6 shadow-sm text-slate-900">
+      <label className="block text-sm">
+        <span className="text-xs text-slate-500">Your name</span>
+        <input className="mt-1 block w-full rounded-md border p-2" placeholder="Full name" />
+      </label>
+
+      <label className="block text-sm mt-4">
+        <span className="text-xs text-slate-500">Business email</span>
+        <input className="mt-1 block w-full rounded-md border p-2" placeholder="email@company.com" />
+      </label>
+
+      <label className="block text-sm mt-4">
+        <span className="text-xs text-slate-500">Website (optional)</span>
+        <input className="mt-1 block w-full rounded-md border p-2" placeholder="https://" />
+      </label>
+
+      <label className="block text-sm mt-4">
+        <span className="text-xs text-slate-500">Message</span>
+        <textarea className="mt-1 block w-full rounded-md border p-2" rows={4} placeholder="Tell us a bit about your goals"></textarea>
+      </label>
+
+      <div className="mt-4 flex items-center justify-between">
+        <button type="submit" className="inline-flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-md">Send request</button>
+        <div className="text-xs text-slate-500">We typically reply within 2 business days</div>
+      </div>
+    </form>
+  );
+}
